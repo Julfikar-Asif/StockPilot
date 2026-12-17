@@ -151,3 +151,4 @@ class GeminiSummaryServiceTests(TestCase):
 
         with self.assertRaises(SummaryGenerationUnavailable):
             generate_low_stock_summary([])
+
