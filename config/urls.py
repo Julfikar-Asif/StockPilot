@@ -16,6 +16,7 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import include, path
+from django.views.generic import RedirectView
 from drf_spectacular.views import (
     SpectacularAPIView,
     SpectacularRedocView,
@@ -24,6 +25,13 @@ from drf_spectacular.views import (
 from rest_framework_simplejwt.views import TokenObtainPairView, TokenRefreshView
 
 urlpatterns = [
+    # Root domain redirect: visitors opening https://stockpilot-8si2.onrender.com/
+    # land directly on Swagger UI instead of a Django 404 page.
+    path(
+        "",
+        RedirectView.as_view(url="/api/docs/", permanent=False),
+        name="root-to-docs",
+    ),
     path("admin/", admin.site.urls),
     path("api/schema/", SpectacularAPIView.as_view(), name="schema"),
     path(
