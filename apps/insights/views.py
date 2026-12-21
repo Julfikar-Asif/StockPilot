@@ -10,11 +10,15 @@ from apps.insights.services import (
 from apps.insights.serializers import LowStockSummarySerializer
 from apps.inventory.services import get_low_stock_balances
 from apps.roles import IsManager
+from django.utils.decorators import method_decorator
+from django.views.decorators.cache import cache_page
+
 
 
 class LowStockSummaryView(APIView):
     permission_classes = [IsManager]
 
+    @method_decorator(cache_page(60 * 5))  # cache the response for 5 minutes
     @extend_schema(
         tags=["Insights"],
         responses={
