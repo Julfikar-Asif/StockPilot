@@ -97,8 +97,6 @@ Product prices are in BDT. Managers can see inactive products; Staff can only se
 
 The low-stock endpoint lists active products whose available stock is at or below their reorder level.
 
-The Manager-only low-stock summary returns database-derived product facts alongside Gemini-generated prose. Only synthetic inventory data belongs in this project; generated prose does not replace or alter the facts. If Gemini is not configured or unavailable, the endpoint returns `503 Service Unavailable` rather than a fallback summary. Keep `GEMINI_API_KEY` in the ignored local `.env` file and never commit or share it.
-
 Orders reserve available stock at placement and either fulfill without another deduction or cancel with a one-time stock release. Multi-product orders are all-or-nothing, and order items preserve the SKU, name, and BDT price from placement.
 
 ## Tests
@@ -109,6 +107,4 @@ The project tests use PostgreSQL so database constraints and row-locking behavio
 docker compose run --rm api python manage.py test
 ```
 
-## Scope
 
-See [AGENT.md](./AGENT.md) for the agreed capstone scope and [GLOSSARY.md](./GLOSSARY.md) for domain language. Remaining milestones include the measured benchmark and hosted deployment. Scheduled jobs and PDF/email reports are out of scope.
