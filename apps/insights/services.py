@@ -10,7 +10,9 @@ from google.genai import errors, types
 logger = logging.getLogger(__name__)
 
 
+
 class SummaryGenerationUnavailable(Exception):
+    """Raised when Gemini is not configured or fails to generate a summary."""
     pass
 
 
