@@ -1,7 +1,7 @@
 # StockPilot
 
-[![Live API](https://img.shields.io/badge/Live-Demo-Render-blue?logo=render)](https://stockpilot-8si2.onrender.com/api/docs/)
-[![GitHub](https://img.shields.io/badge/GitHub-StockPilot-black?logo=github)](https://github.com/Julfikar-Asif/StockPilot)
+[![Live API](https://img.shields.io/badge/live-api-blue)](https://stockpilot-8si2.onrender.com/api/docs/)
+[![GitHub](https://img.shields.io/badge/github-stockpilot-black)](https://github.com/Julfikar-Asif/StockPilot)
 
 StockPilot is a Django REST API for products, available stock, orders, and inventory insights, backed by PostgreSQL.
 
@@ -139,8 +139,3 @@ The project tests use PostgreSQL so database constraints and row-locking behavio
 ```powershell
 docker compose run --rm api python manage.py test
 ```
-
-
-
-
-
