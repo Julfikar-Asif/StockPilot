@@ -55,3 +55,6 @@ def generate_low_stock_summary(products):
             "Gemini returned an empty inventory summary. Try again later."
         )
     return summary.strip()
+
+
+
